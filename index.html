@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LarpCubator</title>
+  <meta name="description" content="Startup ideas too good for YC.">
+  <style>
+    :root {
+      --bg: #100e0c;
+      --bg-glow: #2a1c10;
+      --ink: #f4ead8;
+      --muted: #b7a894;
+      --slot: #1a1612;
+      --slot-edge: #3a3126;
+      --gold: #e8b86d;
+      --gold-dim: #8a6a38;
+      --btn: #ff5a1f;
+      --btn-ink: #1a0c06;
+      --reel-h: 5.6rem;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(1200px 600px at 50% -10%, var(--bg-glow), transparent 60%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+    }
+
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem 1rem 1.5rem;
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 0.6rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      color: var(--gold);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Palatino, "Palatino Linotype", "Times New Roman", serif;
+      font-size: clamp(2.4rem, 8vw, 4.4rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 0.95;
+    }
+
+    .tagline {
+      margin: 0.85rem 0 2rem;
+      color: var(--muted);
+      font-size: clamp(1rem, 2.6vw, 1.2rem);
+    }
+
+    .machine {
+      width: min(920px, 100%);
+      padding: 0.85rem;
+      border: 1px solid var(--slot-edge);
+      border-radius: 22px;
+      background: linear-gradient(180deg, #221c16, #14110e);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .slots {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+
+    .slot {
+      position: relative;
+      height: var(--reel-h);
+      overflow: hidden;
+      border-radius: 14px;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.45), transparent 28%, transparent 72%, rgba(0, 0, 0, 0.5)),
+        var(--slot);
+      border: 1px solid #2c261e;
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .slot::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(16, 14, 12, 0.55),
+        transparent 22%,
+        transparent 78%,
+        rgba(16, 14, 12, 0.55)
+      );
+    }
+
+    .reel {
+      will-change: transform, filter;
+    }
+
+    .reel.spinning {
+      filter: blur(1.6px);
+    }
+
+    .word {
+      height: var(--reel-h);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 0.4rem;
+      font-size: clamp(0.78rem, 2.5vw, 1.2rem);
+      font-weight: 650;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+      overflow-wrap: anywhere;
+    }
+
+    .slot.bounce {
+      animation: slot-bounce 0.32s ease-out;
+    }
+
+    @keyframes slot-bounce {
+      0% { transform: translateY(0); }
+      38% { transform: translateY(8px); }
+      68% { transform: translateY(-4px); }
+      100% { transform: translateY(0); }
+    }
+
+    .idea {
+      min-height: 1.4em;
+      margin: 1.15rem 0 0;
+      color: var(--gold);
+      font-size: clamp(0.95rem, 2.4vw, 1.15rem);
+    }
+
+    button {
+      margin-top: 1.5rem;
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      padding: 1rem 2.4rem;
+      min-width: min(280px, 100%);
+      background: var(--btn);
+      color: var(--btn-ink);
+      font: inherit;
+      font-size: 1.15rem;
+      font-weight: 750;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: 0 10px 0 #b3330c, 0 16px 30px rgba(255, 90, 31, 0.25);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, opacity 0.15s ease;
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(6px);
+      box-shadow: 0 4px 0 #b3330c, 0 8px 16px rgba(255, 90, 31, 0.2);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: default;
+      box-shadow: 0 10px 0 #7a2a12;
+    }
+
+    .hint {
+      margin: 0.85rem 0 0;
+      color: #8d7f6e;
+      font-size: 0.85rem;
+    }
+
+    footer {
+      padding: 1rem 1rem 1.4rem;
+      text-align: center;
+      color: #7d7163;
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 640px) {
+      :root { --reel-h: 6.4rem; }
+
+      main { padding: 1.6rem 0.7rem 1.5rem; }
+
+      .machine { padding: 0.55rem; border-radius: 16px; }
+
+      .slots { gap: 0.35rem; }
+
+      .word {
+        font-size: clamp(0.62rem, 3.05vw, 0.86rem);
+        padding: 0 0.18rem;
+        letter-spacing: -0.035em;
+      }
+
+      button {
+        width: 100%;
+        min-width: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reel.spinning { filter: none; }
+      .slot.bounce { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">Series LARPing</p>
+    <h1>LarpCubator</h1>
+    <p class="tagline">Startup ideas too good for YC</p>
+
+    <div class="machine" aria-live="polite">
+      <div class="slots">
+        <div class="slot" id="slot-0"></div>
+        <div class="slot" id="slot-1"></div>
+        <div class="slot" id="slot-2"></div>
+      </div>
+    </div>
+
+    <p class="idea" id="idea"></p>
+    <button type="button" id="generate">Generate</button>
+    <p class="hint">or press space</p>
+  </main>
+
+  <footer>a ycreject production · Instagram @swagless</footer>
+
+  <script>
+    const MODIFIERS = [
+      "vertical", "decentralized", "agentic", "sovereign", "Gen Z",
+      "stealth", "hyperlocal", "open-source", "post-quantum", "climate-positive",
+      "AI-native", "zero-trust", "multiplayer", "ambient", "embodied",
+      "spatial", "on-device", "regenerative", "tokenized", "trustless",
+      "composable", "autonomous", "synthetic", "programmable", "frictionless",
+      "vibe-coded", "bootstrapped", "founder-led", "community-owned", "privacy-first",
+      "carbon-negative", "multimodal", "real-time", "always-on", "self-healing",
+      "invite-only", "waitlist-only", "fully onchain", "main-character", "post-labor",
+      "hypergrowth", "edge-native", "demo-day", "pre-revenue", "ramen-funded",
+      "YC-coded", "anti-fragile", "neuro-symbolic"
+    ];
+
+    const TECH = [
+      "AI", "quantum", "LLM", "onchain", "biotech",
+      "robotics", "climate", "crypto", "AR", "VR",
+      "IoT", "SaaS", "DeFi", "GPU", "API",
+      "RAG", "agent", "drone", "satellite", "fusion",
+      "battery", "chip", "sensor", "voice", "data",
+      "cloud", "mesh", "DAO", "zk", "stablecoin",
+      "longevity", "fertility", "creator", "fintech", "defense",
+      "space", "neurotech", "photonics", "nanotech", "humanoid",
+      "wearable", "devtools", "infra", "digital twin", "prediction market",
+      "brainwave", "cultivated meat", "spatial computing"
+    ];
+
+    const SUFFIXES = [
+      "compute lab", "OS", "marketplace", "copilot", "for dogs",
+      "studio", "protocol", "network", "foundry", "accelerator",
+      "factory", "layer", "stack", "platform", "engine",
+      "runtime", "SDK", "dashboard", "swarm", "gym",
+      "dojo", "academy", "club", "fund", "syndicate",
+      "guild", "lab", "forge", "exchange", "arcade",
+      "playground", "sandbox", "garage", "vault", "oracle",
+      "cult", "union", "co-op", "commune", "industrial complex",
+      "as a service", "for cats", "for landlords", "for VCs", "in a box",
+      "starter pack", "control plane", "wrapper"
+    ];
+
+    const DEFAULT_IDEA = ["vertical", "AI", "compute lab"];
+    const slots = [
+      { el: document.getElementById("slot-0"), words: MODIFIERS },
+      { el: document.getElementById("slot-1"), words: TECH },
+      { el: document.getElementById("slot-2"), words: SUFFIXES }
+    ];
+    const ideaEl = document.getElementById("idea");
+    const button = document.getElementById("generate");
+    let spinning = false;
+
+    function pick(list) {
+      return list[Math.floor(Math.random() * list.length)];
+    }
+
+    function textWidth(cell) {
+      const range = document.createRange();
+      range.selectNodeContents(cell);
+      return range.getBoundingClientRect().width;
+    }
+
+    function fitWord(cell, slotEl) {
+      cell.style.fontSize = "";
+      let size = parseFloat(getComputedStyle(cell).fontSize);
+      const maxWidth = slotEl.clientWidth - 8;
+      while (textWidth(cell) > maxWidth && size > 9) {
+        size -= 0.4;
+        cell.style.fontSize = size + "px";
+      }
+    }
+
+    function showWord(slot, word) {
+      const reel = document.createElement("div");
+      reel.className = "reel";
+      const cell = document.createElement("div");
+      cell.className = "word";
+      cell.textContent = word;
+      reel.appendChild(cell);
+      slot.el.replaceChildren(reel);
+      fitWord(cell, slot.el);
+    }
+
+    function setIdea(parts) {
+      ideaEl.textContent = parts.join(" ");
+    }
+
+    function spinSlot(slot, finalWord, durationMs) {
+      return new Promise((resolve) => {
+        const height = slot.el.clientHeight;
+        const extra = 26 + Math.floor(Math.random() * 10);
+        const sequence = [];
+        for (let i = 0; i < extra; i += 1) sequence.push(pick(slot.words));
+        sequence.push(finalWord);
+
+        const reel = document.createElement("div");
+        reel.className = "reel spinning";
+        sequence.forEach((word) => {
+          const cell = document.createElement("div");
+          cell.className = "word";
+          cell.textContent = word;
+          reel.appendChild(cell);
+        });
+
+        slot.el.replaceChildren(reel);
+        reel.querySelectorAll(".word").forEach((cell) => fitWord(cell, slot.el));
+        reel.style.transform = "translateY(0)";
+        reel.getBoundingClientRect();
+
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const duration = reduceMotion ? Math.min(durationMs, 400) : durationMs;
+        reel.style.transition = "transform " + duration + "ms cubic-bezier(0.12, 0.72, 0.16, 1), filter 180ms ease";
+        reel.style.transform = "translateY(-" + ((sequence.length - 1) * height) + "px)";
+
+        let settled = false;
+        const finish = () => {
+          if (settled) return;
+          settled = true;
+          reel.classList.remove("spinning");
+          reel.style.filter = "none";
+          slot.el.classList.add("bounce");
+          window.setTimeout(() => {
+            slot.el.classList.remove("bounce");
+            showWord(slot, finalWord);
+            resolve();
+          }, reduceMotion ? 0 : 320);
+        };
+
+        reel.addEventListener("transitionend", (event) => {
+          if (event.propertyName === "transform") finish();
+        });
+        window.setTimeout(finish, duration + 80);
+      });
+    }
+
+    async function generate() {
+      if (spinning) return;
+      spinning = true;
+      button.disabled = true;
+
+      const next = [pick(MODIFIERS), pick(TECH), pick(SUFFIXES)];
+      ideaEl.textContent = "raising a pre-seed round…";
+
+      await Promise.all([
+        spinSlot(slots[0], next[0], 1400),
+        spinSlot(slots[1], next[1], 1700),
+        spinSlot(slots[2], next[2], 2000)
+      ]);
+
+      setIdea(next);
+      spinning = false;
+      button.disabled = false;
+    }
+
+    DEFAULT_IDEA.forEach((word, i) => showWord(slots[i], word));
+    setIdea(DEFAULT_IDEA);
+
+    window.addEventListener("resize", () => {
+      if (spinning) return;
+      slots.forEach((slot) => {
+        const cell = slot.el.querySelector(".word");
+        if (cell) fitWord(cell, slot.el);
+      });
+    });
+
+    button.addEventListener("click", generate);
+
+    document.addEventListener("keydown", (event) => {
+      if (event.code !== "Space" && event.key !== " ") return;
+      event.preventDefault();
+      if (event.repeat || spinning) return;
+      generate();
+    });
+  </script>
+</body>
+</html>
