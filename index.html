@@ -219,56 +219,51 @@
 
   <script>
     const MODIFIERS = [
-      "vertical", "decentralized", "agentic", "sovereign", "Gen Z",
-      "stealth", "hyperlocal", "open-source", "post-quantum", "climate-positive",
-      "AI-native", "zero-trust", "multiplayer", "ambient", "embodied",
-      "spatial", "on-device", "regenerative", "tokenized", "trustless",
-      "composable", "autonomous", "synthetic", "programmable", "frictionless",
-      "vibe-coded", "bootstrapped", "founder-led", "community-owned", "privacy-first",
-      "carbon-negative", "multimodal", "real-time", "always-on", "self-healing",
-      "invite-only", "waitlist-only", "fully onchain", "main-character", "post-labor",
-      "hypergrowth", "edge-native", "demo-day", "pre-revenue", "ramen-funded",
-      "YC-coded", "anti-fragile", "neuro-symbolic"
+      "vertical", "decentralized", "agentic", "sovereign", "stealth",
+      "hyperlocal", "open-source", "post-quantum", "zero-trust", "ambient",
+      "on-device", "tokenized", "trustless", "composable", "autonomous",
+      "programmable", "frictionless", "vibe-coded", "bootstrapped", "founder-led",
+      "privacy-first", "real-time", "always-on", "invite-only", "waitlist-only",
+      "edge-native", "pre-revenue", "ramen-funded", "YC-coded", "community-owned"
     ];
 
     const TECH = [
       "AI", "quantum", "LLM", "onchain", "biotech",
       "robotics", "climate", "crypto", "AR", "VR",
-      "IoT", "SaaS", "DeFi", "GPU", "API",
-      "RAG", "agent", "drone", "satellite", "fusion",
-      "battery", "chip", "sensor", "voice", "data",
-      "cloud", "mesh", "DAO", "zk", "stablecoin",
-      "longevity", "fertility", "creator", "fintech", "defense",
-      "space", "neurotech", "photonics", "nanotech", "humanoid",
-      "wearable", "devtools", "infra", "digital twin", "prediction market",
-      "brainwave", "cultivated meat", "spatial computing"
+      "IoT", "SaaS", "DeFi", "GPU", "RAG",
+      "drone", "satellite", "voice", "cloud", "fintech",
+      "neurotech", "wearable", "devtools", "infra", "payments",
+      "identity", "workflow", "compliance", "security", "logistics"
     ];
 
     const SUFFIXES = [
-      "compute lab", "OS", "marketplace", "copilot", "studio",
-      "protocol", "network", "foundry", "accelerator", "factory",
-      "layer", "stack", "platform", "engine", "runtime",
-      "SDK", "dashboard", "swarm", "gym", "dojo",
-      "academy", "club", "fund", "syndicate", "guild",
-      "lab", "forge", "exchange", "arcade", "playground",
-      "sandbox", "garage", "vault", "oracle", "cult",
-      "union", "co-op", "commune", "industrial complex", "as a service",
-      "in a box", "starter pack", "control plane", "wrapper", "foundry kit",
-      "ops desk", "command center", "growth loop"
+      "copilot", "marketplace", "OS", "platform", "app",
+      "API", "agent", "exchange", "fund", "accelerator",
+      "studio", "lab", "compute lab", "network", "protocol",
+      "as a service", "in a box", "dashboard", "SDK", "engine",
+      "suite", "hub", "assistant", "workspace", "console",
+      "directory", "terminal", "database", "browser", "wallet"
     ];
 
     const VERTICALS = [
-      "for truckers", "for trucking", "for lawyers", "for doctors", "for dentists",
-      "for dogs", "for cats", "for Gen Z", "for dads", "for moms",
-      "for landlords", "for VCs", "for founders", "for baristas", "for pilots",
-      "for nurses", "for teachers", "for chefs", "for farmers", "for plumbers",
-      "for accountants", "for therapists", "for influencers", "for gamers", "for crypto bros",
-      "for gym bros", "for airlines", "for HOAs", "for churches", "for startups",
-      "for enterprises", "for boomers", "for millennials", "for toddlers", "for teens",
-      "for retirees", "for roommates", "for night owls", "for wedding planners", "for funeral homes",
-      "for orthodontists", "for chiropractors", "for realtors", "for recruiters", "for podcasters",
-      "for streamers", "for vanlifers", "for doomers"
+      "for truckers", "for lawyers", "for doctors", "for dentists", "for dogs",
+      "for cats", "for Gen Z", "for dads", "for moms", "for landlords",
+      "for VCs", "for founders", "for nurses", "for teachers", "for chefs",
+      "for farmers", "for plumbers", "for accountants", "for therapists", "for influencers",
+      "for gamers", "for startups", "for enterprises", "for boomers", "for millennials",
+      "for retirees", "for recruiters", "for realtors", "for podcasters", "for wedding planners"
     ];
+
+    const CONCEPTS = {
+      agentic: "agent",
+      agent: "agent",
+      "founder-led": "founder",
+      "for founders": "founder",
+      crypto: "crypto",
+      "for crypto bros": "crypto",
+      SaaS: "saas",
+      "as a service": "saas"
+    };
 
     const DEFAULT_IDEA = ["vertical", "AI", "compute lab", "for truckers"];
     const slots = [
@@ -283,6 +278,25 @@
 
     function pick(list) {
       return list[Math.floor(Math.random() * list.length)];
+    }
+
+    function hasConceptClash(parts) {
+      const seen = new Set();
+      for (const word of parts) {
+        const concept = CONCEPTS[word];
+        if (!concept) continue;
+        if (seen.has(concept)) return true;
+        seen.add(concept);
+      }
+      return false;
+    }
+
+    function pickIdea() {
+      for (let i = 0; i < 40; i += 1) {
+        const next = [pick(MODIFIERS), pick(TECH), pick(SUFFIXES), pick(VERTICALS)];
+        if (!hasConceptClash(next)) return next;
+      }
+      return [pick(MODIFIERS), pick(TECH), pick(SUFFIXES), pick(VERTICALS)];
     }
 
     function textWidth(cell) {
@@ -369,7 +383,7 @@
       spinning = true;
       button.disabled = true;
 
-      const next = [pick(MODIFIERS), pick(TECH), pick(SUFFIXES), pick(VERTICALS)];
+      const next = pickIdea();
       ideaEl.textContent = "raising a pre-seed round…";
 
       await Promise.all([
