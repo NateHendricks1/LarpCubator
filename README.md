@@ -1,13 +1,13 @@
 # LarpCubator
 
-Satirical one-page generator for fake LARP startup ideas. Each pitch is three slots: a modifier, a tech, and a suffix.
+Satirical one-page generator for fake LARP startup ideas. Each pitch is four slots: a modifier, a tech, a suffix, and a vertical.
 
 Open `index.html` in a browser. No build step, no dependencies, no backend.
 
 ## Use
 
 - Click **Generate**, or press space.
-- The reels spin and stop left to right.
+- The reels spin and stop left to right, with the vertical landing last.
 
 ## Cloudflare Pages
 

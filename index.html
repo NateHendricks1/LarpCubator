@@ -49,30 +49,15 @@
     }
 
     .eyebrow {
-      margin: 0 0 0.6rem;
+      margin: 0 0 1.35rem;
       letter-spacing: 0.22em;
       text-transform: uppercase;
       font-size: 0.72rem;
       color: var(--gold);
     }
 
-    h1 {
-      margin: 0;
-      font-family: Palatino, "Palatino Linotype", "Times New Roman", serif;
-      font-size: clamp(2.4rem, 8vw, 4.4rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 0.95;
-    }
-
-    .tagline {
-      margin: 0.85rem 0 2rem;
-      color: var(--muted);
-      font-size: clamp(1rem, 2.6vw, 1.2rem);
-    }
-
     .machine {
-      width: min(920px, 100%);
+      width: min(1080px, 100%);
       padding: 0.85rem;
       border: 1px solid var(--slot-edge);
       border-radius: 22px;
@@ -84,7 +69,7 @@
 
     .slots {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 0.55rem;
     }
 
@@ -200,19 +185,25 @@
       font-size: 0.82rem;
     }
 
+    @media (max-width: 760px) {
+      .slots {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
     @media (max-width: 640px) {
-      :root { --reel-h: 6.4rem; }
+      :root { --reel-h: 5.6rem; }
 
       main { padding: 1.6rem 0.7rem 1.5rem; }
 
       .machine { padding: 0.55rem; border-radius: 16px; }
 
-      .slots { gap: 0.35rem; }
+      .slots { gap: 0.4rem; }
 
       .word {
-        font-size: clamp(0.62rem, 3.05vw, 0.86rem);
-        padding: 0 0.18rem;
-        letter-spacing: -0.035em;
+        font-size: clamp(0.78rem, 3.6vw, 1rem);
+        padding: 0 0.28rem;
+        letter-spacing: -0.03em;
       }
 
       button {
@@ -230,14 +221,13 @@
 <body>
   <main>
     <p class="eyebrow">Series LARPing</p>
-    <h1>LarpCubator</h1>
-    <p class="tagline">Startup ideas too good for YC</p>
 
     <div class="machine" aria-live="polite">
       <div class="slots">
         <div class="slot" id="slot-0"></div>
         <div class="slot" id="slot-1"></div>
         <div class="slot" id="slot-2"></div>
+        <div class="slot" id="slot-3"></div>
       </div>
     </div>
 
@@ -276,23 +266,37 @@
     ];
 
     const SUFFIXES = [
-      "compute lab", "OS", "marketplace", "copilot", "for dogs",
-      "studio", "protocol", "network", "foundry", "accelerator",
-      "factory", "layer", "stack", "platform", "engine",
-      "runtime", "SDK", "dashboard", "swarm", "gym",
-      "dojo", "academy", "club", "fund", "syndicate",
-      "guild", "lab", "forge", "exchange", "arcade",
-      "playground", "sandbox", "garage", "vault", "oracle",
-      "cult", "union", "co-op", "commune", "industrial complex",
-      "as a service", "for cats", "for landlords", "for VCs", "in a box",
-      "starter pack", "control plane", "wrapper"
+      "compute lab", "OS", "marketplace", "copilot", "studio",
+      "protocol", "network", "foundry", "accelerator", "factory",
+      "layer", "stack", "platform", "engine", "runtime",
+      "SDK", "dashboard", "swarm", "gym", "dojo",
+      "academy", "club", "fund", "syndicate", "guild",
+      "lab", "forge", "exchange", "arcade", "playground",
+      "sandbox", "garage", "vault", "oracle", "cult",
+      "union", "co-op", "commune", "industrial complex", "as a service",
+      "in a box", "starter pack", "control plane", "wrapper", "foundry kit",
+      "ops desk", "command center", "growth loop"
     ];
 
-    const DEFAULT_IDEA = ["vertical", "AI", "compute lab"];
+    const VERTICALS = [
+      "for truckers", "for trucking", "for lawyers", "for doctors", "for dentists",
+      "for dogs", "for cats", "for Gen Z", "for dads", "for moms",
+      "for landlords", "for VCs", "for founders", "for baristas", "for pilots",
+      "for nurses", "for teachers", "for chefs", "for farmers", "for plumbers",
+      "for accountants", "for therapists", "for influencers", "for gamers", "for crypto bros",
+      "for gym bros", "for airlines", "for HOAs", "for churches", "for startups",
+      "for enterprises", "for boomers", "for millennials", "for toddlers", "for teens",
+      "for retirees", "for roommates", "for night owls", "for wedding planners", "for funeral homes",
+      "for orthodontists", "for chiropractors", "for realtors", "for recruiters", "for podcasters",
+      "for streamers", "for vanlifers", "for doomers"
+    ];
+
+    const DEFAULT_IDEA = ["vertical", "AI", "compute lab", "for truckers"];
     const slots = [
       { el: document.getElementById("slot-0"), words: MODIFIERS },
       { el: document.getElementById("slot-1"), words: TECH },
-      { el: document.getElementById("slot-2"), words: SUFFIXES }
+      { el: document.getElementById("slot-2"), words: SUFFIXES },
+      { el: document.getElementById("slot-3"), words: VERTICALS }
     ];
     const ideaEl = document.getElementById("idea");
     const button = document.getElementById("generate");
@@ -386,13 +390,14 @@
       spinning = true;
       button.disabled = true;
 
-      const next = [pick(MODIFIERS), pick(TECH), pick(SUFFIXES)];
+      const next = [pick(MODIFIERS), pick(TECH), pick(SUFFIXES), pick(VERTICALS)];
       ideaEl.textContent = "raising a pre-seed round…";
 
       await Promise.all([
         spinSlot(slots[0], next[0], 1400),
         spinSlot(slots[1], next[1], 1700),
-        spinSlot(slots[2], next[2], 2000)
+        spinSlot(slots[2], next[2], 2000),
+        spinSlot(slots[3], next[3], 2300)
       ]);
 
       setIdea(next);
